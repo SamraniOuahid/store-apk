@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/details.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -59,6 +60,24 @@ class _HomepageState extends State<Homepage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: BottomNavigationBar(
+        iconSize: 40,
+        selectedItemColor: Colors.orange,
+        items: [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            label: 'home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_bag_outlined),
+            label: 'shop',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_2_outlined),
+            label: 'acount',
+          ),
+        ],
+      ),
       body: Container(
         padding: EdgeInsets.all(20),
         child: ListView(
@@ -140,37 +159,46 @@ class _HomepageState extends State<Homepage> {
                 mainAxisExtent: 240,
               ),
               itemBuilder: (context, i) {
-                return Card(
-                  margin: EdgeInsets.all(7),
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          color: Colors.grey[200],
-                          child: Image.asset(products[i]['image']),
+                return InkWell(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => ItemDetails(data: products[i]),
+                      ),
+                    );
+                  },
+                  child: Card(
+                    margin: EdgeInsets.all(7),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            color: Colors.grey[200],
+                            child: Image.asset(products[i]['image']),
+                          ),
                         ),
-                      ),
-                      Container(height: 15),
-                      Text(
-                        products[i]['title'],
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
+                        Container(height: 15),
+                        Text(
+                          products[i]['title'],
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                      ),
-                      Text(
-                        products[i]['desc'],
-                        style: TextStyle(color: Colors.grey),
-                      ),
-                      Text(
-                        products[i]['prix'],
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.orange,
+                        Text(
+                          products[i]['desc'],
+                          style: TextStyle(color: Colors.grey),
                         ),
-                      ),
-                    ],
+                        Text(
+                          products[i]['prix'],
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.orange,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 );
               },
