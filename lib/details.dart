@@ -13,7 +13,6 @@ class _ItemDetailsState extends State<ItemDetails> {
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: BottomNavigationBar(
-        
         iconSize: 40,
         selectedItemColor: Colors.orange,
         items: [
@@ -22,7 +21,6 @@ class _ItemDetailsState extends State<ItemDetails> {
             label: 'home',
           ),
           BottomNavigationBarItem(
-            
             icon: Icon(Icons.shopping_bag_outlined),
             label: 'shop',
           ),
@@ -58,7 +56,10 @@ class _ItemDetailsState extends State<ItemDetails> {
       ),
       body: ListView(
         children: [
-          Image.asset(widget.data['image']),
+          Hero(
+            tag: widget.data['title'],
+            child: Image.asset(widget.data['image']),
+          ),
           Container(
             child: Text(
               widget.data['title'],

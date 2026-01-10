@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/animation.dart';
 import 'package:flutter_application_1/details.dart';
 
 class Homepage extends StatefulWidget {
@@ -39,19 +40,55 @@ class _HomepageState extends State<Homepage> {
       "image": "images/pc.png",
     },
     {
-      "title": "Casque Oraimo",
+      "title": "Casque Oraimo1",
       "desc": "description of casque",
       "prix": "340\$",
       "image": "images/casque.png",
     },
     {
-      "title": "Watch Veco",
+      "title": "Watch Veco1",
       "desc": "description of watch",
       "prix": "999\$",
       "image": "images/watch.png",
     },
     {
-      "title": "Pc Gamer",
+      "title": "Pc Gamer1",
+      "desc": "description of casque",
+      "prix": "340\$",
+      "image": "images/pc.png",
+    },
+    {
+      "title": "Casque Oraimo2",
+      "desc": "description of casque",
+      "prix": "340\$",
+      "image": "images/casque.png",
+    },
+    {
+      "title": "Watch Veco2",
+      "desc": "description of watch",
+      "prix": "999\$",
+      "image": "images/watch.png",
+    },
+    {
+      "title": "Pc Gamer2",
+      "desc": "description of casque",
+      "prix": "340\$",
+      "image": "images/pc.png",
+    },
+    {
+      "title": "Casque Oraimo12",
+      "desc": "description of casque",
+      "prix": "340\$",
+      "image": "images/casque.png",
+    },
+    {
+      "title": "Watch Veco12",
+      "desc": "description of watch",
+      "prix": "999\$",
+      "image": "images/watch.png",
+    },
+    {
+      "title": "Pc Gamer12",
       "desc": "description of casque",
       "prix": "340\$",
       "image": "images/pc.png",
@@ -159,45 +196,51 @@ class _HomepageState extends State<Homepage> {
                 mainAxisExtent: 240,
               ),
               itemBuilder: (context, i) {
-                return InkWell(
-                  onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) => ItemDetails(data: products[i]),
+                return FadeInAnimation(
+                  delay: i * 200, 
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => ItemDetails(data: products[i]),
+                        ),
+                      );
+                    },
+                    child: Card(
+                      margin: EdgeInsets.all(7),
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              color: Colors.grey[200],
+                              child: Hero(
+                                tag: products[i]['title'],
+                                child: Image.asset(products[i]['image']),
+                              ),
+                            ),
+                          ),
+                          Container(height: 15),
+                          Text(
+                            products[i]['title'],
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            products[i]['desc'],
+                            style: TextStyle(color: Colors.grey),
+                          ),
+                          Text(
+                            products[i]['prix'],
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.orange,
+                            ),
+                          ),
+                        ],
                       ),
-                    );
-                  },
-                  child: Card(
-                    margin: EdgeInsets.all(7),
-                    child: Column(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            color: Colors.grey[200],
-                            child: Image.asset(products[i]['image']),
-                          ),
-                        ),
-                        Container(height: 15),
-                        Text(
-                          products[i]['title'],
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          products[i]['desc'],
-                          style: TextStyle(color: Colors.grey),
-                        ),
-                        Text(
-                          products[i]['prix'],
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.orange,
-                          ),
-                        ),
-                      ],
                     ),
                   ),
                 );
